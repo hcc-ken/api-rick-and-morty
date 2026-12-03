@@ -1,1 +1,36 @@
-<p>character-list-component works!</p>
+@if (resourcesCharacters.isLoading()) {
+    <div class="d-flex justify-content-center">
+        <div class="spinner-grow" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+} @else if (resourcesCharacters.error()) {
+    <div class="alert alert-danger p-2" role="alert">
+        <p>Error al cargar los personajes</p>
+    </div>
+} @else if (resourcesCharacters.value(); as characters) {
+    <div class="row justify-content-center">
+        <div class="col-md-6 d-flex justify-content-center">
+            <ngb-pagination [collectionSize]="totalPages()"
+                            [(page)]="currentPage"
+                            [pageSize]="20"
+                            [boundaryLinks]="true"
+                            [ellipses]="true"
+                            [rotate]="true"
+                            [maxSize]="5"></ngb-pagination>
+        </div>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
+        @for (char of characters; track char.id) {
+            <div class="col">
+                <div class="card shadow-sm rounded" [routerLink]="['/character/detail', char.id]">
+                    <img [src]="char.image" [alt]="char.name">
+                    <div class="card-body">
+                        <h2 class="card-title h4 fw-semibold">{{ char.name }}</h2>
+                        <span class="badge bg-info">{{ char.species }}</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

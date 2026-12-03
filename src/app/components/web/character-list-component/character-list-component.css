@@ -1,0 +1,9 @@
+.card:hover{
+    transform: translateY(-3px);
+    transition-duration: .8s;
+    cursor: pointer;
+}
+
+.card {
+    transition-duration: 0.6s;
+}
